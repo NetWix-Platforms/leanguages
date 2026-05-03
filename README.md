@@ -1,2 +1,2 @@
 # leanguages
-All Own Programming Leanguages.
+WELCOME TO NETWIX PLATFORMS.
