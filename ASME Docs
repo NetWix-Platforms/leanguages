@@ -1,0 +1,52 @@
+## ASME (Advanced Systems & Multimodal Engine)
+
+**ASME** is a structural and reactive programming language engineered for interface management, dynamic data streams, and high-precision animation within the **NetWix Platforms** ecosystem. Its architecture is built on modular blocks and a unique frame-based timing system.
+
+---
+
+### 1. Block Architecture & Syntax
+ASME utilizes three distinct container types depending on the hierarchy and purpose of the code:
+
+* **Semantic Blocks:** `.startsomething {{ /closesomething }` — Used to define high-level logical sections or containers.
+* **Data Blocks:** `< >` — Reserved for communication with **WGlingh** databases and network streams.
+* **Structural Blocks:** `[ ]` — Employed for UI component definition and boolean logic.
+
+### 2. Variable & State Management
+The language implements direct memory control through specific prefixes:
+
+* **#createvar:** Initialization command to declare new variables in global or local environments.
+* **ctr varb #something:** State controller (Variable Control) that allows real-time manipulation or transformation of an existing variable’s value.
+
+### 3. Animation & Synchronization System (@frames)
+Unlike systems based on milliseconds, ASME utilizes a frame-based control system to ensure fluidity in resolutions up to **8K**:
+
+| Keyframe | Function |
+| :--- | :--- |
+| **@inframe** | Immediate execution within the current frame. |
+| **@undoframe** | Controlled delay exactly 1 second after the previous action. |
+| **@whframe** | Parallel (multithreaded) execution with other tasks. |
+| **@sycframe** | Synchronous/sequential execution of the entire code block. |
+
+### 4. UI Components (The .btn Logic)
+Interface construction is handled by defining nested properties and actions:
+
+```asme
+.btn { 
+    btn-color: green 
+    text: "Confirm" 
+    radius: 16 
+    .btn-action { 
+        when(click) do #executeAction
+        @inframe do #clickAnimation
+    }
+}
+```
+
+### 5. Database Integration (WGlingh)
+ASME includes an abstraction layer to connect with NetWix Platforms' proprietary servers, preventing data leaks and optimizing latency via the connection override command:
+
+* **Syntax:** `/connections-override < cntc (WGlingh) >`
+
+---
+
+> **Technical Note:** ASME is optimized to run on **Samsung** hardware (NPU/GPU), leveraging the company's proprietary tech stack to replace conventional open-source solutions. It is a closed-source system designed for maximum efficiency in **NetWix Platforms ContentID** and **VidYou**.
